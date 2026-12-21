@@ -44,3 +44,6 @@ next-env.d.ts
 
 # supabase cli temp files
 supabase/.temp/
+
+# generated blog covers (re-created by scripts/blog/seed.mjs)
+scripts/blog/covers/
