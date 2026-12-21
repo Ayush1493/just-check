@@ -6,7 +6,7 @@ import { markBody, markSvg } from "./brand-mark.mjs";
 
 const APP = "src/app";
 
-const mark = (size, opts) => markSvg(size, opts);
+const mark = (size, opts = { bg: "squircle", pad: 64 }) => markSvg(size, opts);
 
 // 1) SVG favicon (sharp in modern browsers)
 writeFileSync(`${APP}/icon.svg`, mark(512));
@@ -28,7 +28,7 @@ const entries = pngs.map((png, i) => {
 writeFileSync(`${APP}/favicon.ico`, Buffer.concat([header, ...entries, ...pngs]));
 
 // 3) Apple touch icon (square, no transparency)
-await sharp(Buffer.from(mark(720, { square: true }))).resize(180, 180).png().toFile(`${APP}/apple-icon.png`);
+await sharp(Buffer.from(mark(720, { bg: "square", pad: 110 }))).resize(180, 180).png().toFile(`${APP}/apple-icon.png`);
 
 // 4) Link preview (Open Graph / Twitter) 1200x630
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -42,8 +42,8 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect width="1200" height="630" fill="url(#lime)"/>
   <g transform="translate(80 72)">
-    <svg width="64" height="64" viewBox="0 0 512 512">${markBody("og")}</svg>
-    <text x="84" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff">Advolv <tspan fill="#c2b0fe">Media</tspan></text>
+    <svg width="64" height="64" viewBox="0 0 512 512">${markBody("og", { tone: "light" })}</svg>
+    <text x="80" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff">Advolv</text>
   </g>
   <text x="80" y="300" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="92" letter-spacing="-3" fill="#fff">Ads that <tspan font-family="Georgia, serif" font-style="italic" font-weight="400" fill="#d6ff4f">evolve</tspan></text>
   <text x="80" y="398" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="92" letter-spacing="-3" fill="#fff">as you grow.</text>

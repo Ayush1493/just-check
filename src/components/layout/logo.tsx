@@ -10,10 +10,8 @@ export function Logo({ logoUrl, name, light, className }: { logoUrl?: string; na
         <Image src={logoUrl} alt={name} width={160} height={40} className="h-9 w-auto object-contain" priority />
       ) : (
         <>
-          <LogoMark className="h-9 w-9" />
-          <span className={cn("font-display text-lg font-bold tracking-tight", light ? "text-white" : "text-ink")}>
-            Advolv<span className={light ? "text-brand-300" : "text-brand-600"}> Media</span>
-          </span>
+          <LogoMark light={light} className="h-10 w-10" />
+          <span className={cn("text-[1.45rem] font-bold leading-none tracking-[-0.02em]", light ? "text-white" : "text-[#33264f]")}>Advolv</span>
         </>
       )}
     </Link>

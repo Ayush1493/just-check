@@ -1,19 +1,28 @@
-// The Advolv "rising A" mark: the letter A with a growth line breaking out of it.
-// Shared by scripts/brand-assets.mjs. Keep src/components/icons.tsx LogoMark in sync.
-export const SQUIRCLE = "M256 0C460 0 512 52 512 256S460 512 256 512 0 460 0 256 52 0 256 0Z";
-const A = "M140 404 256 116 372 404";
-const LINE = "M100 344 204 282 262 314 369 220";
-const HEAD = "M430 168 400 256 338 184Z";
+// The Advolv mark (from the official logo): a navy "A" crossed by a violet-to-magenta swoosh.
+// Drawn in a 700x700 box starting at (20, 42). Keep src/components/icons.tsx LogoMark in sync.
+export const BODY = "M430 62 L614 632 L500 650 L405 268 L292 498 L140 572 Z";
+export const SWOOSH =
+  "M52 722 C95 660 125 600 152 556 C260 494 420 432 525 384 C590 352 632 318 660 283 C682 296 688 328 674 346 C624 416 528 458 434 502 C338 548 294 602 246 652 C192 704 124 722 52 722 Z";
+export const NAVY = "#33264f";
+const SQUIRCLE = "M256 0C460 0 512 52 512 256S460 512 256 512 0 460 0 256 52 0 256 0Z";
 
-/** Inner markup of the mark in a 512x512 box. `id` keeps gradient ids unique. */
-export const markBody = (id = "am", { square = false } = {}) => `
-  <defs><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><path d="${A}" fill="none" stroke="#fff" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/></mask><radialGradient id="${id}g" cx="0.2" cy="0.12" r="0.95"><stop offset="0" stop-color="#7637eb" stop-opacity="0.75"/><stop offset="1" stop-color="#7637eb" stop-opacity="0"/></radialGradient></defs>
-  ${square ? `<rect width="512" height="512" fill="#150c2a"/><rect width="512" height="512" fill="url(#${id}g)"/>` : `<path d="${SQUIRCLE}" fill="#150c2a"/><path d="${SQUIRCLE}" fill="url(#${id}g)"/>`}
-  <path d="${A}" fill="none" stroke="#fff" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
-  <g mask="url(#${id}m)"><path d="${LINE}" fill="none" stroke="#150c2a" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${HEAD}" fill="#150c2a" stroke="#150c2a" stroke-width="56" stroke-linejoin="round"/></g>
-  <path d="${LINE}" fill="none" stroke="#d6ff4f" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${HEAD}" fill="#d6ff4f" stroke="#d6ff4f" stroke-width="16" stroke-linejoin="round"/>`;
+/**
+ * Mark content in a 512x512 box.
+ * tone: "dark" (navy A, for light backgrounds) or "light" (white A, for dark backgrounds)
+ * bg:   "none" | "squircle" (white rounded tile) | "square" (white full square)
+ */
+export const markBody = (id = "am", { tone = "dark", bg = "none", pad = 0 } = {}) => {
+  const scale = (512 - pad * 2) / 700;
+  const tile =
+    bg === "squircle" ? `<path d="${SQUIRCLE}" fill="#ffffff"/>` : bg === "square" ? `<rect width="512" height="512" fill="#ffffff"/>` : "";
+  return `
+  <defs><linearGradient id="${id}s" x1="52" y1="722" x2="680" y2="290" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7332cc"/><stop offset="1" stop-color="#c452c6"/></linearGradient></defs>
+  ${tile}
+  <g transform="translate(${pad} ${pad}) scale(${scale}) translate(-20 -42)">
+    <path d="${BODY}" fill="${tone === "light" ? "#ffffff" : NAVY}"/>
+    <path d="${SWOOSH}" fill="url(#${id}s)"/>
+  </g>`;
+};
 
 export const markSvg = (size, opts) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">${markBody("am", opts)}</svg>`;

@@ -61,7 +61,7 @@ Emails are sent after the response (`after()`), so visitors never wait, and an e
 ## 3. Deploy to Vercel
 
 1. Push the `web` folder to a Git repo and import it in Vercel (root directory: `web`).
-2. Add all variables from `.env.example` in **Project → Settings → Environment Variables**. Set `NEXT_PUBLIC_SITE_URL` to your real domain (used for canonical URLs, sitemap and email links).
+2. Add all variables from `.env.example` in **Project → Settings → Environment Variables**. Set `NEXT_PUBLIC_SITE_URL` to `https://advolvmedia.online` (used for canonical URLs, sitemap and email links).
 3. Deploy, then connect your domain.
 
 ---

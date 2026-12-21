@@ -77,29 +77,19 @@ export function YoutubeIcon(props: P) {
 }
 
 /** Text wordmark used until the official logo is uploaded in /admin/settings. */
-/** The "rising A": the letter A with a growth line breaking out of it. Kept in sync with scripts/brand-mark.mjs. */
-export function LogoMark({ className }: { className?: string }) {
-  const id = useId().replace(/:/g, "");
+/** The Advolv mark: a navy "A" crossed by a violet-to-magenta swoosh. Kept in sync with scripts/brand-mark.mjs. */
+export function LogoMark({ className, light }: { className?: string; light?: boolean }) {
+  const id = `am${useId().replace(/:/g, "")}`;
   return (
-    <svg viewBox="0 0 512 512" className={className} aria-hidden="true">
+    <svg viewBox="20 42 700 700" className={className} aria-hidden="true">
       <defs>
-        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
-          <path d="M140 404 256 116 372 404" fill="none" stroke="#fff" strokeWidth="66" strokeLinecap="round" strokeLinejoin="round" />
-        </mask>
-        <radialGradient id={`${id}g`} cx="0.2" cy="0.12" r="0.95">
-          <stop offset="0" stopColor="#7637eb" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#7637eb" stopOpacity="0" />
-        </radialGradient>
+        <linearGradient id={id} x1="52" y1="722" x2="680" y2="290" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#7332cc" />
+          <stop offset="1" stopColor="#c452c6" />
+        </linearGradient>
       </defs>
-      <path d="M256 0C460 0 512 52 512 256S460 512 256 512 0 460 0 256 52 0 256 0Z" fill="#150c2a" />
-      <path d="M256 0C460 0 512 52 512 256S460 512 256 512 0 460 0 256 52 0 256 0Z" fill={`url(#${id}g)`} />
-      <path d="M140 404 256 116 372 404" fill="none" stroke="#fff" strokeWidth="66" strokeLinecap="round" strokeLinejoin="round" />
-      <g mask={`url(#${id}m)`}>
-        <path d="M100 344 204 282 262 314 369 220" fill="none" stroke="#150c2a" strokeWidth="80" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M430 168 400 256 338 184Z" fill="#150c2a" stroke="#150c2a" strokeWidth="56" strokeLinejoin="round" />
-      </g>
-      <path d="M100 344 204 282 262 314 369 220" fill="none" stroke="#d6ff4f" strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M430 168 400 256 338 184Z" fill="#d6ff4f" stroke="#d6ff4f" strokeWidth="16" strokeLinejoin="round" />
+      <path d="M430 62 L614 632 L500 650 L405 268 L292 498 L140 572 Z" fill={light ? "#ffffff" : "#33264f"} />
+      <path d="M52 722 C95 660 125 600 152 556 C260 494 420 432 525 384 C590 352 632 318 660 283 C682 296 688 328 674 346 C624 416 528 458 434 502 C338 548 294 602 246 652 C192 704 124 722 52 722 Z" fill={`url(#${id})`} />
     </svg>
   );
 }

@@ -13,7 +13,7 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://advolvmedia.online";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
