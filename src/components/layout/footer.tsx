@@ -126,9 +126,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-white/40" /> {settings.email}
                   </a>
                 </li>
-                <li className="flex items-start gap-3 text-white/60">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/40" /> {settings.address}
-                </li>
+                {settings.address && (
+                  <li className="flex items-start gap-3 text-white/60">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/40" /> {settings.address}
+                  </li>
+                )}
               </ul>
             </div>
           </div>

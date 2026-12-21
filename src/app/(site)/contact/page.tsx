@@ -50,20 +50,22 @@ export default async function ContactPage() {
                 </span>
               </a>
             ))}
-            <div className="card flex gap-4 p-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
-                <MapPin className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Office</span>
-                <span className="block font-medium text-ink">{s.address}</span>
-                {s.mapUrl && (
-                  <a href={s.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-semibold text-brand-700 hover:underline">
-                    Get directions →
-                  </a>
-                )}
-              </span>
-            </div>
+            {s.address && (
+              <div className="card flex gap-4 p-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Office</span>
+                  <span className="block font-medium text-ink">{s.address}</span>
+                  {s.mapUrl && (
+                    <a href={s.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-semibold text-brand-700 hover:underline">
+                      Get directions →
+                    </a>
+                  )}
+                </span>
+              </div>
+            )}
             <div className="card flex gap-4 p-5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
                 <Clock className="h-5 w-5" />

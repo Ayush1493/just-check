@@ -58,8 +58,12 @@ export default async function PrivacyPage() {
       <p>
         {s.name}
         <br />
-        {s.address}
-        <br />
+        {s.address && (
+          <>
+            {s.address}
+            <br />
+          </>
+        )}
         {s.phone} · {s.email}
       </p>
     </LegalPage>

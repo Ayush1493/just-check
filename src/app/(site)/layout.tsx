@@ -19,7 +19,9 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     ...(settings.logoUrl ? { logo: settings.logoUrl, image: settings.logoUrl } : {}),
     telephone: settings.phone,
     email: settings.email,
-    address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "IN" },
+    address: settings.address
+      ? { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "IN" }
+      : { "@type": "PostalAddress", addressCountry: "IN" },
     sameAs: Object.values(settings.social).filter(Boolean),
   };
 

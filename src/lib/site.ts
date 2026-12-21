@@ -43,9 +43,9 @@ export const defaultSettings: SiteSettings = {
   phone: "+91 97120 89571",
   whatsapp: "+91 97120 89571",
   whatsappMessage: "Hi Advolv Media, I'd like to know more about your digital marketing services.",
-  email: "hello@example.com",
+  email: "hello@advolvmedia.online",
   leadNotifyEmail: "",
-  address: "Your business address, City, State, India",
+  address: "", // shown only when set (footer, contact page, Google business info)
   mapUrl: "",
   businessHours: "Mon – Sat, 10:00 AM – 7:00 PM",
   social: {
