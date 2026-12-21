@@ -1,26 +1,252 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand-50: #f6f3ff;
+  --color-brand-100: #ede8ff;
+  --color-brand-200: #dcd3ff;
+  --color-brand-300: #c2b0fe;
+  --color-brand-400: #a384fb;
+  --color-brand-500: #8657f5;
+  --color-brand-600: #7637eb;
+  --color-brand-700: #6526cf;
+  --color-brand-800: #5420a9;
+  --color-brand-900: #461d89;
+  --color-brand-950: #2b0f5d;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Surfaces & type */
+  --color-paper: #f6f3fb;
+  --color-lavender: #ece6fa;
+  --color-ink: #150c2a;
+  --color-night: #0e0720;
+  --color-muted: #5f5873;
+  /* Highlighter accent: used sparingly */
+  --color-zest: #d6ff4f;
+
+  --shadow-soft: 0 1px 2px rgb(43 15 93 / 0.05), 0 10px 30px -12px rgb(43 15 93 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(43 15 93 / 0.06), 0 30px 60px -24px rgb(76 29 149 / 0.38);
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee var(--marquee-speed, 40s) linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-zest text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+  .section {
+    @apply pt-20 pb-24 sm:pt-28 sm:pb-32;
+  }
+  /* Small label: "● Our services" */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[13px] font-medium tracking-wide text-brand-700;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-2 w-2 rounded-full bg-brand-600 ring-4 ring-brand-600/15;
+  }
+  .card {
+    @apply rounded-[1.75rem] border border-ink/[0.06] bg-white shadow-soft;
+  }
+  .input {
+    @apply block w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-sm text-ink placeholder:text-muted/60 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  /* Display type */
+  .display-xl {
+    @apply font-display font-semibold;
+    font-size: clamp(3.1rem, 10.5vw, 10rem);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+  }
+  .display-lg {
+    @apply font-display font-semibold;
+    font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .display-md {
+    @apply font-display font-semibold;
+    font-size: clamp(2.1rem, 4.6vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  /* Italic serif accent words inside headings */
+  .accent {
+    @apply font-serif font-normal italic;
+    letter-spacing: -0.02em;
+  }
+  /* Highlighter stroke behind a word */
+  .mark {
+    background-image: linear-gradient(transparent 58%, var(--color-zest) 58%, var(--color-zest) 92%, transparent 92%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 0.08em;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Film grain over everything: breaks digital flatness */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reading progress bar (scroll-driven, no JS) */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 80;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--color-brand-600), var(--color-zest));
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  /* Process line fills as it scrolls through the viewport */
+  .scrub-fill {
+    transform-origin: top;
+    animation: fill-y linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 60%;
+  }
+}
+@keyframes progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes fill-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* Marquee: pauses on hover */
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Word-by-word scrub (progress set by JS in --p) */
+.scrub-word {
+  opacity: clamp(0.14, calc(var(--p, 1) * var(--n) - var(--i)), 1);
+  transition: opacity 0.15s linear;
+}
+
+/* Rotating word ticker */
+.ticker {
+  display: inline-grid;
+  overflow: hidden;
+  height: 1.1em;
+  vertical-align: bottom;
+}
+.ticker > span {
+  grid-area: 1 / 1;
+  animation: ticker 10s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  transform: translateY(110%);
+}
+.ticker > span:nth-child(2) { animation-delay: 2.5s; }
+.ticker > span:nth-child(3) { animation-delay: 5s; }
+.ticker > span:nth-child(4) { animation-delay: 7.5s; }
+@keyframes ticker {
+  0% { transform: translateY(110%); }
+  4%, 25% { transform: translateY(0); }
+  29%, 100% { transform: translateY(-110%); }
+}
+
+/* SVG line that draws itself */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Scroll reveal: CSS scroll-driven, no JS (content stays visible where unsupported).
+   Uses `transform`, so Tailwind's `translate`/`scale` hover utilities still work. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(48px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker > span:not(:first-child) { display: none; }
+  .ticker > span { transform: none; }
+  .scrub-word { opacity: 1; }
 }
