@@ -17,6 +17,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://advolvmedia.online"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  other: {
+    "business-profile-verification": "xGE2ysyiqbd4HEHRvat0AEp5otVauvrgAzuUhRd6CQc",
+  },
   title: {
     default: "Advolv Media | Digital Marketing Agency: Meta Ads, Social Media & Websites",
     template: "%s | Advolv Media",
