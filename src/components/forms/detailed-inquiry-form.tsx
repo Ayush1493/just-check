@@ -135,7 +135,7 @@ export function DetailedInquiryForm() {
       const res = await submitDetailedLead(values, { ...getLeadMeta(startedAt.current), hp });
       if (res.ok) {
         try {
-          sessionStorage.setItem("advolv_lead", JSON.stringify({ type: "detailed", service: values.services.join(", "), at: Date.now() }));
+          sessionStorage.setItem("advolv_lead", JSON.stringify({ type: "detailed", form: "Detailed inquiry form", service: values.services.join(", "), at: Date.now() }));
         } catch {
           /* ignore */
         }

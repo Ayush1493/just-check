@@ -17,12 +17,21 @@ export function track(event: string, params: Params = {}) {
   window.gtag?.("event", event, params);
 }
 
-/** Lead conversion: GA4 `generate_lead` + Meta Pixel `Lead`. */
+/** Custom Meta Pixel event fired for every enquiry, from any form (popup, quick or detailed). */
+export const CONSULTATION_EVENT = "Book-Consultation";
+
+/**
+ * Lead conversion, fired once per successful enquiry:
+ * GA4 `generate_lead`, Meta Pixel standard `Lead` (for ad optimisation) and
+ * custom `Book-Consultation` (for custom audiences and custom conversions).
+ */
 export function trackLead(params: Params = {}) {
   if (typeof window === "undefined") return;
-  window.dataLayer?.push({ event: "generate_lead", ...params });
-  window.gtag?.("event", "generate_lead", params);
-  window.fbq?.("track", "Lead", params);
+  const p = { content_name: CONSULTATION_EVENT, ...params };
+  window.dataLayer?.push({ event: "generate_lead", ...p });
+  window.gtag?.("event", "generate_lead", p);
+  window.fbq?.("track", "Lead", p);
+  window.fbq?.("trackCustom", CONSULTATION_EVENT, p);
 }
 
 const UTM_KEY = "advolv_utm";

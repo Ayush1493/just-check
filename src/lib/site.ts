@@ -65,7 +65,7 @@ export const defaultSettings: SiteSettings = {
   analytics: {
     ga4Id: "",
     gtmId: "",
-    metaPixelId: "",
+    metaPixelId: "1034319255861117", // Advolv Media Meta Pixel
   },
 };
 

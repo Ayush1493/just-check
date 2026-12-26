@@ -18,11 +18,14 @@ export function QuickInquiryForm({
   defaultIndustry = "",
   idPrefix = "qi",
   compact = false,
+  formName = "Quick inquiry form",
 }: {
   defaultService?: string;
   defaultIndustry?: string;
   idPrefix?: string;
   compact?: boolean;
+  /** Sent with the Book-Consultation tracking event, e.g. "Popup". */
+  formName?: string;
 }) {
   const router = useRouter();
   const [values, setValues] = useState<Values>({
@@ -62,7 +65,7 @@ export function QuickInquiryForm({
       const res = await submitQuickLead(parsed.data, { ...getLeadMeta(startedAt.current), hp });
       if (res.ok) {
         try {
-          sessionStorage.setItem("advolv_lead", JSON.stringify({ type: "quick", service: parsed.data.service, at: Date.now() }));
+          sessionStorage.setItem("advolv_lead", JSON.stringify({ type: "quick", form: formName, service: parsed.data.service, industry: parsed.data.industry, at: Date.now() }));
         } catch {
           /* ignore */
         }

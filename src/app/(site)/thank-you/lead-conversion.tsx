@@ -17,7 +17,7 @@ export function LeadConversion() {
       return;
     }
     if (!raw) return;
-    let data: { type?: string; service?: string } = {};
+    let data: { type?: string; form?: string; service?: string; industry?: string } = {};
     try {
       data = JSON.parse(raw);
     } catch {
@@ -26,7 +26,13 @@ export function LeadConversion() {
     const t = setTimeout(() => {
       // Remove the flag only when the event actually fires (safe under Strict Mode re-runs).
       sessionStorage.removeItem("advolv_lead");
-      trackLead({ form_type: data.type, service: data.service });
+      trackLead({ form_name: data.form, form_type: data.type, service: data.service, industry: data.industry });
+      // A visitor who has enquired should not see the consultation popup again.
+      try {
+        localStorage.setItem("advolv_popup", "done");
+      } catch {
+        /* ignore */
+      }
     }, 800);
     return () => clearTimeout(t);
   }, []);

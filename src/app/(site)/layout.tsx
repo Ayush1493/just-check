@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { Analytics } from "@/components/analytics/analytics";
+import { ConsultationPopup } from "@/components/forms/consultation-popup";
 import { absoluteUrl, jsonLd } from "@/lib/utils";
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
@@ -37,6 +38,9 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <Footer settings={settings} />
       <FloatingActions whatsapp={settings.whatsapp} message={settings.whatsappMessage} phone={settings.phone} />
+      <Suspense fallback={null}>
+        <ConsultationPopup />
+      </Suspense>
       <Suspense fallback={null}>
         <Analytics
         ga4Id={process.env.NEXT_PUBLIC_GA4_ID || settings.analytics.ga4Id}
