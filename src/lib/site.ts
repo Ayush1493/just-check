@@ -64,7 +64,7 @@ export const defaultSettings: SiteSettings = {
   ],
   analytics: {
     ga4Id: "",
-    gtmId: "",
+    gtmId: "GTM-W6RL67K3", // Advolv Media Google Tag Manager container
     metaPixelId: "1034319255861117", // Advolv Media Meta Pixel
   },
 };
