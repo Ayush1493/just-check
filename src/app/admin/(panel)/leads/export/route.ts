@@ -37,10 +37,8 @@ function cell(v: unknown) {
 export async function GET(request: NextRequest) {
   const db = await authClient();
   if (!db) return new Response("Supabase not configured", { status: 503 });
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) return new Response("Unauthorized", { status: 401 });
+  const { data: auth } = await db.auth.getClaims();
+  if (!auth?.claims?.sub) return new Response("Unauthorized", { status: 401 });
   const { data: isAdmin } = await db.rpc("is_admin");
   if (!isAdmin) return new Response("Forbidden", { status: 403 });
 

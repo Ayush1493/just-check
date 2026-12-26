@@ -36,11 +36,12 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Verifies the token signature locally (and refreshes it when expired) instead of
+  // calling Supabase Auth on every admin request.
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = Boolean(data?.claims?.sub);
 
-  if (!user && !isLogin) {
+  if (!signedIn && !isLogin) {
     const login = request.nextUrl.clone();
     login.pathname = "/admin/login";
     login.search = "";

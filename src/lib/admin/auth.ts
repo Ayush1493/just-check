@@ -14,12 +14,15 @@ export const requireAdmin = cache(async () => {
   const db = await authClient();
   // Not configured yet → the login page explains the setup steps.
   if (!db) redirect("/admin/login");
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect("/admin/login");
+  // getClaims verifies the session token's signature locally (asymmetric signing keys, cached),
+  // saving a round trip to Supabase Auth on every admin request. is_admin() still runs in the
+  // database with the same token, so access is checked server-side by Postgres as well.
+  const { data, error: claimsError } = await db.auth.getClaims();
+  const claims = data?.claims;
+  if (claimsError || !claims?.sub) redirect("/admin/login");
   const { data: isAdmin, error } = await db.rpc("is_admin");
   if (error || !isAdmin) redirect("/admin/login?error=forbidden");
+  const user = { id: claims.sub, email: typeof claims.email === "string" ? claims.email : "" };
   return { db, user };
 });
 
