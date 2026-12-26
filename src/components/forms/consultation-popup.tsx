@@ -7,7 +7,7 @@ import { QuickInquiryForm } from "./quick-inquiry-form";
 
 const STORE_KEY = "advolv_popup"; // "done" after an enquiry, or the time it was last closed
 const SESSION_KEY = "advolv_popup_shown";
-const DELAY_MS = 6000;
+const DELAY_MS = 2000;
 const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
 const HIDDEN_ON = ["/contact", "/thank-you", "/privacy-policy", "/terms", "/admin"];
 
