@@ -425,7 +425,11 @@ export const services: Service[] = [
   },
 ];
 
-export const serviceOptions = [...services.map((s) => s.name), "Complete Digital Marketing"];
+export { serviceOptions } from "../leads/options";
+import { serviceOptions as _serviceOptions } from "../leads/options";
+if (services.some((s) => !_serviceOptions.includes(s.name))) {
+  throw new Error("serviceOptions in src/lib/leads/options.ts is out of date with the services list.");
+}
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);

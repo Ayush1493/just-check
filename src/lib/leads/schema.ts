@@ -1,21 +1,25 @@
 import { z } from "zod";
-import { serviceOptions } from "../content/services";
-import { industryOptions } from "../content/industries";
+import {
+  budgetOptions,
+  businessAgeOptions,
+  industryOptions,
+  outcomeOptions,
+  primaryGoalOptions,
+  runningAdsOptions,
+  serviceOptions,
+  timelineOptions,
+} from "./options";
 
-export const businessAgeOptions = ["Less than 1 year", "1–3 years", "3–5 years", "5–10 years", "10+ years"];
-export const primaryGoalOptions = ["Generate more leads", "Increase sales", "Build brand awareness", "Launch a new product/project", "Improve online presence"];
-export const runningAdsOptions = ["Yes", "No", "Not sure"];
-export const budgetOptions = ["Below ₹10,000", "₹10,000–₹15,000", "₹15,000–₹25,000", "₹25,000–₹50,000", "₹50,000+", "Not decided yet"];
-export const outcomeOptions = [
-  "More qualified leads",
-  "More sales/revenue",
-  "Brand awareness",
-  "Social media growth",
-  "Website development",
-  "More customer inquiries",
-  "AI search / ChatGPT visibility",
-];
-export const timelineOptions = ["Immediately", "Within 7 days", "Within 15 days", "Within 30 days", "Just exploring"];
+export {
+  budgetOptions,
+  businessAgeOptions,
+  industryOptions,
+  outcomeOptions,
+  primaryGoalOptions,
+  runningAdsOptions,
+  serviceOptions,
+  timelineOptions,
+};
 
 const oneOf = (opts: string[], msg: string) =>
   z.string().refine((v) => opts.includes(v), { message: msg });

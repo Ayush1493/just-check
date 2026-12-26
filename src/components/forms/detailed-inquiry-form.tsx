@@ -7,15 +7,15 @@ import { submitDetailedLead } from "@/app/actions/lead";
 import {
   budgetOptions,
   businessAgeOptions,
-  detailedStepSchemas,
-  fieldErrorsOf,
+  industryOptions,
   outcomeOptions,
   primaryGoalOptions,
   runningAdsOptions,
+  serviceOptions,
   timelineOptions,
-} from "@/lib/leads/schema";
-import { serviceOptions } from "@/lib/content/services";
-import { industryOptions } from "@/lib/content/industries";
+} from "@/lib/leads/options";
+// Step validation runs on every "Next" click, so it loads with this form (only on the Contact page).
+import { detailedStepSchemas, fieldErrorsOf } from "@/lib/leads/schema";
 import { getLeadMeta } from "../analytics/track";
 import { ChoiceGroup, Field, Honeypot, Select, TextInput } from "./fields";
 import { cn, omit } from "@/lib/utils";

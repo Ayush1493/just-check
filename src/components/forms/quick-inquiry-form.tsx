@@ -4,9 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { ArrowRight, Loader2, Lock } from "lucide-react";
 import { submitQuickLead } from "@/app/actions/lead";
-import { quickLeadSchema, fieldErrorsOf } from "@/lib/leads/schema";
-import { serviceOptions } from "@/lib/content/services";
-import { industryOptions } from "@/lib/content/industries";
+import { industryOptions, serviceOptions } from "@/lib/leads/options";
 import { getLeadMeta } from "../analytics/track";
 import { Field, Honeypot, Select, TextInput } from "./fields";
 import { cn, omit } from "@/lib/utils";
@@ -51,16 +49,26 @@ export function QuickInquiryForm({
     if (errors[k]) setErrors((prev) => omit(prev, k));
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (pending || submitted.current) return;
+    submitted.current = true; // also blocks double clicks while validation loads
     setFormError("");
-    const parsed = quickLeadSchema.safeParse(values);
-    if (!parsed.success) {
-      setErrors(fieldErrorsOf(parsed.error));
+    // Validation code loads on first submit, keeping it out of every page's initial download.
+    let schema: typeof import("@/lib/leads/schema");
+    try {
+      schema = await import("@/lib/leads/schema");
+    } catch {
+      submitted.current = false;
+      setFormError("Something went wrong. Please check your connection and try again, or contact us on WhatsApp.");
       return;
     }
-    submitted.current = true;
+    const parsed = schema.quickLeadSchema.safeParse(values);
+    if (!parsed.success) {
+      submitted.current = false;
+      setErrors(schema.fieldErrorsOf(parsed.error));
+      return;
+    }
     startTransition(async () => {
       const res = await submitQuickLead(parsed.data, { ...getLeadMeta(startedAt.current), hp });
       if (res.ok) {

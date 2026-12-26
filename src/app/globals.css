@@ -31,6 +31,8 @@
   --shadow-lift: 0 2px 4px rgb(43 15 93 / 0.06), 0 30px 60px -24px rgb(76 29 149 / 0.38);
 
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Slide-in without starting invisible: used on the hero headline so it counts as painted at once (LCP). */
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee var(--marquee-speed, 40s) linear infinite;
   --animate-spin-slow: spin 18s linear infinite;
@@ -38,6 +40,10 @@
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(28px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rise {
+    from { transform: translateY(0.18em); }
+    to { transform: translateY(0); }
   }
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
@@ -138,6 +144,10 @@
 }
 
 /* Film grain over everything: breaks digital flatness */
+/* Film grain: desktop only. On phones the full-screen fixed layer costs scroll performance. */
+@media (max-width: 767px) {
+  body::after { display: none; }
+}
 body::after {
   content: "";
   position: fixed;

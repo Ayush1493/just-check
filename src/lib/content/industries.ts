@@ -191,7 +191,7 @@ export const industries: Industry[] = [
   },
 ];
 
-export const industryOptions = ["Real Estate", "Education", "Solar", "Manufacturing", "Cafe & Restaurant", "Other"];
+export { industryOptions } from "../leads/options";
 
 export function getIndustry(slug: string) {
   return industries.find((i) => i.slug === slug);

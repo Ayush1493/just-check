@@ -5,19 +5,24 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { mainNav } from "@/lib/site";
-import { services } from "@/lib/content/services";
-import { industries } from "@/lib/content/industries";
+import type { Service } from "@/lib/content/services";
+import type { Industry } from "@/lib/content/industries";
 import { cn, digits } from "@/lib/utils";
 import { industryIcons, serviceIcons } from "../icons";
 import { Logo } from "./logo";
 import { LinkButton } from "../ui/button";
 
-const menus = {
-  services: services.map((s) => ({ href: `/services/${s.slug}`, label: s.name, text: s.tagline, Icon: serviceIcons[s.icon] })),
-  industries: industries.map((i) => ({ href: `/industries/${i.slug}`, label: i.name, text: i.short, Icon: industryIcons[i.icon] })),
+/** Menu entries, built on the server so the full service/industry content stays out of the browser bundle. */
+export type HeaderMenus = {
+  services: { href: string; label: string; text: string; icon: Service["icon"] }[];
+  industries: { href: string; label: string; text: string; icon: Industry["icon"] }[];
 };
 
-export function Header({ phone, logoUrl, name }: { phone: string; logoUrl: string; name: string }) {
+export function Header({ phone, logoUrl, name, menus: menuData }: { phone: string; logoUrl: string; name: string; menus: HeaderMenus }) {
+  const menus = {
+    services: menuData.services.map((m) => ({ ...m, Icon: serviceIcons[m.icon] })),
+    industries: menuData.industries.map((m) => ({ ...m, Icon: industryIcons[m.icon] })),
+  };
   const [pathname, setPathname] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);

@@ -29,8 +29,8 @@ export function Hero({ settings }: { settings: SiteSettings }) {
         <div className="grid items-end gap-14 pb-16 lg:grid-cols-12 lg:gap-8 lg:pb-20">
         <div className="lg:col-span-7">
         <h1 className="display-xl mt-8 text-[14.5vw] sm:mt-10 sm:text-[clamp(3.1rem,10.5vw,10rem)] lg:text-[clamp(5rem,7.4vw,8.25rem)]">
-          <span className="block animate-fade-up [animation-delay:60ms]">Ads that</span>
-          <span className="flex animate-fade-up items-center gap-[0.12em] [animation-delay:140ms]">
+          <span className="block animate-rise">Ads that</span>
+          <span className="flex animate-rise items-center gap-[0.12em] [animation-delay:60ms]">
             <span className="accent pr-[0.06em] text-brand-600">evolve</span>
             {/* Inline signature: a pill with bars that keep growing */}
             <span
@@ -46,7 +46,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
               ))}
             </span>
           </span>
-          <span className="block animate-fade-up [animation-delay:220ms]">as you grow.</span>
+          <span className="block animate-rise [animation-delay:120ms]">as you grow.</span>
         </h1>
 
           <div className="mt-10 animate-fade-up sm:mt-12 [animation-delay:320ms]">

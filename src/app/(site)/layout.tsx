@@ -1,6 +1,13 @@
 import { Suspense } from "react";
 import { getSettings } from "@/lib/data";
-import { Header } from "@/components/layout/header";
+import { Header, type HeaderMenus } from "@/components/layout/header";
+import { services } from "@/lib/content/services";
+import { industries } from "@/lib/content/industries";
+
+const menus: HeaderMenus = {
+  services: services.map((s) => ({ href: `/services/${s.slug}`, label: s.name, text: s.tagline, icon: s.icon })),
+  industries: industries.map((i) => ({ href: `/industries/${i.slug}`, label: i.name, text: i.short, icon: i.icon })),
+};
 import { Footer } from "@/components/layout/footer";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { Analytics } from "@/components/analytics/analytics";
@@ -32,7 +39,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(org)} />
-      <Header phone={settings.phone} logoUrl={settings.logoUrl} name={settings.name} />
+      <Header phone={settings.phone} logoUrl={settings.logoUrl} name={settings.name} menus={menus} />
       <main id="main">
         {children}
       </main>
